@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Note: Prisma 7+ with typescript config may prefer this empty if set in prisma.config.ts,
+  // but let's try removing it from here if the config file is present.
+}
+
+enum Role {
+  PATIENT
+  PROVIDER
+  ADMIN
+}
+
+enum AuditAction {
+  LOGIN_SUCCESS
+  LOGIN_FAILURE
+  LOGOUT
+  VIEW_RECORD
+  CREATE_APPOINTMENT
+  UPLOAD_FILE
+  ADMIN_CHANGE
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // Hashed (Argon2)
+  role      Role     @default(PATIENT)
+  firstName String?  // Encrypt in App if high paranoia
+  lastName  String?  // Encrypt in App if high paranoia
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  appointmentsAsPatient  Appointment[] @relation("PatientAppointments")
+  appointmentsAsProvider Appointment[] @relation("ProviderAppointments")
+  auditLogs              AuditLog[]
+}
+
+model Appointment {
+  id          String   @id @default(uuid())
+  startTime   DateTime
+  endTime     DateTime
+  status      String   @default("SCHEDULED") // SCHEDULED, COMPLETED, CANCELLED
+
+  patientId   String
+  patient     User     @relation("PatientAppointments", fields: [patientId], references: [id])
+
+  providerId  String
+  provider    User     @relation("ProviderAppointments", fields: [providerId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String      @id @default(uuid())
+  userId    String?     // Nullable for failed login attempts where ID unknown
+  user      User?       @relation(fields: [userId], references: [id])
+
+  action    AuditAction
+  resource  String      // e.g., "Patient:123"
+  ipAddress String
+  userAgent String?
+  outcome   String      // "SUCCESS", "FAILURE", "DENIED"
+  metadata  Json?       // NO PHI HERE. e.g. { "file_id": "xyz" }
+
+  createdAt DateTime @default(now())
+}
