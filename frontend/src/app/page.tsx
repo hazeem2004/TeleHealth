@@ -1,66 +1,49 @@
-import Image from "next/image";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <div className={styles.page}>
+      <header className={styles.header}>
+        <div className={styles.logo}>TeleHealth Portal</div>
+      </header>
+
       <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
         <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
+          <h1>Secure, Private Healthcare Access.</h1>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Connect with your provider safely from anywhere.
+            Our platform prioritizes your privacy and security.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className={styles.actions}>
+          <div className={styles.roleGroup}>
+            <h2>For Patients</h2>
+            <button
+              className={styles.buttonPrimary}
+              aria-label="Log in to patient portal"
+            >
+              Patient Login
+            </button>
+            <p className={styles.helperText}>Book appointments, view records, and message your doctor.</p>
+          </div>
+
+          <div className={styles.roleGroup}>
+            <h2>For Providers</h2>
+            <button
+              className={styles.buttonSecondary}
+              aria-label="Log in to provider portal"
+            >
+              Provider Login
+            </button>
+            <p className={styles.helperText}>Manage schedule, conduct sessions, and review patient files.</p>
+          </div>
         </div>
       </main>
+
+      <footer className={styles.footer}>
+        <p>Secure Connection | HIPAA Ready | 256-bit Encryption</p>
+      </footer>
     </div>
   );
 }
