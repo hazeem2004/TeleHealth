@@ -40,3 +40,24 @@ a {
     color-scheme: dark;
   }
 }
+
+/* Accessibility: Skip to content link */
+.skip-to-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 8px 16px;
+  z-index: 9999;
+  transition: transform 0.2s;
+  transform: translateY(-100%);
+  border: 1px solid var(--foreground);
+  border-top: none;
+  border-left: none;
+  border-radius: 0 0 4px 0;
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+}
