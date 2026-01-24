@@ -40,3 +40,21 @@ a {
     color-scheme: dark;
   }
 }
+
+/* Accessibility Utilities */
+.skip-to-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--foreground);
+  text-decoration: underline;
+  z-index: 50;
+  transform: translateY(-100%);
+  transition: transform 0.2s;
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+}
